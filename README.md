@@ -36,6 +36,7 @@ python -m pytest
 | Función | Cómo usarla | Historia |
 |---|---|---|
 | Estado del servicio | `GET /` | — |
+| Consultar si un libro está disponible y, si está prestado, cuándo vuelve | `GET /libros/NOV-0142` | BIB-4 |
 
 ## Convenciones
 
