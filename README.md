@@ -38,6 +38,7 @@ python -m pytest
 | Estado del servicio | `GET /` | — |
 | Consultar si un libro está disponible y, si está prestado, cuándo vuelve | `GET /libros/NOV-0142` | BIB-4 |
 | Mensaje claro si el código no existe (404) o está mal escrito (400) | `GET /libros/NOV-9999` | BIB-5 |
+| Registrar el préstamo de un libro por 14 días; rechaza un libro ya prestado (409) | `POST /prestamos` con `{"codigo": "NOV-0142", "socio": "S-031"}` | BIB-6 |
 
 ## Convenciones
 

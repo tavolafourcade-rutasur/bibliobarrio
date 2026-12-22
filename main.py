@@ -2,12 +2,20 @@
 
 import json
 import re
+from datetime import date, timedelta
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel
 
 RUTA_DATOS = Path(__file__).parent / "datos" / "libros.json"
 FORMATO_CODIGO = re.compile(r"^[A-Z]{3}-\d{4}$")
+DIAS_DE_PRESTAMO = 14
+
+
+class SolicitudDePrestamo(BaseModel):
+    codigo: str
+    socio: str
 
 
 def cargar_libros() -> dict:
@@ -56,3 +64,20 @@ def consultar_libro(codigo: str):
         "estado": libro["estado"],
         "vence": libro["vence"],
     }
+
+
+@app.post("/prestamos", status_code=201)
+def registrar_prestamo(solicitud: SolicitudDePrestamo):
+    libro = buscar_libro(solicitud.codigo)
+    if libro["estado"] == "prestado":
+        raise HTTPException(
+            status_code=409,
+            detail=(
+                f"El libro {libro['codigo']} ya está prestado y vuelve el {libro['vence']}. "
+                "No se puede prestar hasta que lo devuelvan."
+            ),
+        )
+    libro["estado"] = "prestado"
+    libro["socio"] = solicitud.socio
+    libro["vence"] = (date.today() + timedelta(days=DIAS_DE_PRESTAMO)).isoformat()
+    return {"codigo": libro["codigo"], "estado": libro["estado"], "vence": libro["vence"]}
