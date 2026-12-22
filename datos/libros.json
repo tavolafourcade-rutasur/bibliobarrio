@@ -1,0 +1,8 @@
+[
+  {"codigo": "NOV-0142", "titulo": "La ciudad y los perros", "autor": "Mario Vargas Llosa", "estado": "disponible", "socio": null, "vence": null},
+  {"codigo": "NOV-0087", "titulo": "Los ríos profundos", "autor": "José María Arguedas", "estado": "prestado", "socio": "S-014", "vence": "2026-12-30"},
+  {"codigo": "INF-0031", "titulo": "El principito", "autor": "Antoine de Saint-Exupéry", "estado": "disponible", "socio": null, "vence": null},
+  {"codigo": "INF-0009", "titulo": "Cuentos de la selva", "autor": "Horacio Quiroga", "estado": "prestado", "socio": "S-027", "vence": "2026-12-18"},
+  {"codigo": "ENS-0007", "titulo": "Siete ensayos de interpretación de la realidad peruana", "autor": "José Carlos Mariátegui", "estado": "disponible", "socio": null, "vence": null},
+  {"codigo": "POE-0015", "titulo": "Los heraldos negros", "autor": "César Vallejo", "estado": "disponible", "socio": null, "vence": null}
+]
