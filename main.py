@@ -21,3 +21,15 @@ libros = cargar_libros()
 @app.get("/")
 def estado_del_servicio():
     return {"servicio": "BiblioBarrio", "libros_en_catalogo": len(libros)}
+
+
+@app.get("/libros/{codigo}")
+def consultar_libro(codigo: str):
+    libro = libros[codigo]
+    return {
+        "codigo": libro["codigo"],
+        "titulo": libro["titulo"],
+        "autor": libro["autor"],
+        "estado": libro["estado"],
+        "vence": libro["vence"],
+    }
