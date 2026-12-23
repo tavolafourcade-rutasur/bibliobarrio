@@ -51,3 +51,8 @@ La clave de Jira (`BIB-<n>`) va en mayúsculas en la rama, en cada commit y en e
 | Título del PR | `BIB-<n> <título del elemento en Jira>` | `BIB-4 Consultar la disponibilidad de un libro por su código` |
 
 Todo cambio entra a `main` por un pull request aprobado por un colaborador.
+
+Los acuerdos completos (workflow, Definition of Done, backlog y métricas) están en
+[docs/acuerdos-de-trabajo.md](docs/acuerdos-de-trabajo.md).
+
+Tests: se ejecutan en cada PR con GitHub Actions (workflow CI, job `tests`).
